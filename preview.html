@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakpoint Preview - Phone / Tablet / Laptop side by side</title>
+<style>
+  body{margin:0;padding:1rem;background:#070b17;color:#e8ecf8;font-family:system-ui,sans-serif}
+  h1{font-size:1.15rem;margin:0 0 .25rem} p{color:#9aa6c9;margin:0 0 1rem;font-size:.9rem}
+  .row{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start}
+  figure{margin:0} figcaption{margin:0 0 .4rem;font-size:.85rem;color:#9aa6c9} figcaption a{color:#06b6d4}
+  .frame{width:calc(var(--w)*var(--s)*1px);height:calc(var(--h)*var(--s)*1px);border:1px solid #26315a;border-radius:10px;overflow:hidden}
+  iframe{width:calc(var(--w)*1px);height:calc(var(--h)*1px);border:0;transform:scale(var(--s));transform-origin:0 0;background:#0b1020}
+</style></head><body>
+<h1>Mobile Breakpoint Layouts - live preview</h1>
+<p>The same page rendered at real phone, tablet and laptop widths. Each caption links to the full-size page.</p>
+<div class="row">
+  <figure data-w="375" data-h="760"><figcaption>Phone 375px - <a href="index.html">open</a></figcaption><div class="frame"><iframe src="index.html" title="Phone 375px"></iframe></div></figure>
+  <figure data-w="768" data-h="900"><figcaption>Tablet 768px - <a href="index.html">open</a></figcaption><div class="frame"><iframe src="index.html" title="Tablet 768px"></iframe></div></figure>
+  <figure data-w="1280" data-h="800"><figcaption>Desktop 1280px - <a href="index.html">open</a></figcaption><div class="frame"><iframe src="index.html" title="Desktop 1280px"></iframe></div></figure>
+</div>
+<script>
+  const fit = () => document.querySelectorAll('figure').forEach((f) => {
+    const w = +f.dataset.w, h = +f.dataset.h, s = Math.min(1, (document.documentElement.clientWidth - 32) / w);
+    f.style.setProperty('--w', w); f.style.setProperty('--h', h); f.style.setProperty('--s', s.toFixed(3));
+  });
+  fit(); addEventListener('resize', fit);
+</script>
+</body></html>

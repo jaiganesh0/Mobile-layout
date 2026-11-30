@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Without this tag phones render a ~980px canvas and no breakpoint ever fires -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="Student dashboard demonstrating mobile-first breakpoint layouts and touch/hover adaptations">
+  <title>Mobile Breakpoint Layouts - Student Dashboard</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233b82f6'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <button id="menu-btn" class="icon-btn" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">&#9776;</button>
+    <h1 class="topbar__title">Student Dashboard</h1>
+    <span class="badge" id="bp-badge">Mobile</span>
+  </header>
+
+  <div id="backdrop" class="backdrop"></div>
+  <aside id="drawer" class="drawer" aria-label="Main navigation">
+    <nav>
+      <a class="nav-link is-active" href="#top">Dashboard</a>
+      <a class="nav-link" href="#courses">Courses</a>
+      <a class="nav-link" href="#schedule">Schedule</a>
+      <a class="nav-link" href="#inspector">Device Inspector</a>
+    </nav>
+  </aside>
+
+  <main class="content" id="top">
+    <section class="hero">
+      <h2>Welcome back, Student</h2>
+      <p>Resize the window or open on a phone to see the layout adapt.</p>
+      <a class="btn" href="#courses">View Courses</a>
+    </section>
+
+    <div class="stats">
+      <article class="card stat"><span class="stat__icon" aria-hidden="true">C</span><div><p class="stat__value">6</p><p class="stat__label">Courses</p></div></article>
+      <article class="card stat"><span class="stat__icon" aria-hidden="true">T</span><div><p class="stat__value">24</p><p class="stat__label">Tasks Done</p></div></article>
+      <article class="card stat"><span class="stat__icon" aria-hidden="true">A</span><div><p class="stat__value">92%</p><p class="stat__label">Attendance</p></div></article>
+      <article class="card stat"><span class="stat__icon" aria-hidden="true">G</span><div><p class="stat__value">8.4</p><p class="stat__label">CGPA</p></div></article>
+    </div>
+
+    <section id="courses" aria-labelledby="courses-title">
+      <div class="section-head">
+        <h2 id="courses-title">Course Progress</h2>
+        <span class="swipe-hint">Swipe &rarr;</span>
+      </div>
+      <!-- Phone: swipeable scroll-snap row. Tablet: 2 columns. Laptop: 3 columns.
+           Details: hover on mouse devices, tap on touch devices. -->
+      <ul class="courses">
+        <li class="card course"><button class="course__head" aria-expanded="false"><span>Web Development</span><strong>75%</strong></button><div class="bar" role="progressbar" aria-label="Web Development progress" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><span style="width:75%"></span></div><p class="course__detail">18 of 24 lessons done. Next: Responsive layouts.</p></li>
+        <li class="card course"><button class="course__head" aria-expanded="false"><span>Java Programming</span><strong>60%</strong></button><div class="bar" role="progressbar" aria-label="Java Programming progress" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"><span style="width:60%"></span></div><p class="course__detail">12 of 20 lessons done. Next: Collections.</p></li>
+        <li class="card course"><button class="course__head" aria-expanded="false"><span>Database Systems</span><strong>56%</strong></button><div class="bar" role="progressbar" aria-label="Database Systems progress" aria-valuenow="56" aria-valuemin="0" aria-valuemax="100"><span style="width:56%"></span></div><p class="course__detail">9 of 16 lessons done. Next: Joins.</p></li>
+        <li class="card course"><button class="course__head" aria-expanded="false"><span>Computer Networks</span><strong>78%</strong></button><div class="bar" role="progressbar" aria-label="Computer Networks progress" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"><span style="width:78%"></span></div><p class="course__detail">14 of 18 lessons done. Next: Subnetting.</p></li>
+        <li class="card course"><button class="course__head" aria-expanded="false"><span>Cloud Fundamentals</span><strong>33%</strong></button><div class="bar" role="progressbar" aria-label="Cloud Fundamentals progress" aria-valuenow="33" aria-valuemin="0" aria-valuemax="100"><span style="width:33%"></span></div><p class="course__detail">5 of 15 lessons done. Next: Virtual machines.</p></li>
+      </ul>
+    </section>
+
+    <div class="grid">
+      <section id="schedule" class="card" aria-labelledby="schedule-title">
+        <h2 id="schedule-title" class="card__title">Today's Schedule</h2>
+        <ul class="schedule">
+          <li class="schedule__item"><time>09:00</time><span>Web Dev Lab</span></li>
+          <li class="schedule__item"><time>11:00</time><span>Java Lecture</span></li>
+          <li class="schedule__item"><time>14:00</time><span>Networks Tutorial</span></li>
+          <li class="schedule__item"><time>16:30</time><span>Internship Task Review</span></li>
+        </ul>
+      </section>
+      <section id="inspector" class="card" aria-labelledby="inspector-title">
+        <h2 id="inspector-title" class="card__title">Device Inspector</h2>
+        <dl class="info" aria-live="polite">
+          <div><dt>Breakpoint</dt><dd id="info-bp">-</dd></div>
+          <div><dt>Viewport</dt><dd id="info-vw">-</dd></div>
+          <div><dt>Orientation</dt><dd id="info-orient">-</dd></div>
+          <div><dt>Input</dt><dd id="info-input">-</dd></div>
+          <div><dt>Hover effects</dt><dd id="info-hover">-</dd></div>
+        </dl>
+      </section>
+    </div>
+  </main>
+</div>
+<script src="js/app.js"></script>
+</body>
+</html>
